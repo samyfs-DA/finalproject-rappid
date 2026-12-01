@@ -146,6 +146,21 @@ Se realiza la conversión usando: `CAST(fecha_registro AS DATE)
 3. **Aplicar el test estadístico adecuado** 
 4. **Interpretar el resultado**
 
+Hasta el paso 5 la información se encuentra en el notebook adjunto.
+
+### **Ejecutar el Notebook.**
+
+Adjunto se encuentra el notebook: "Proyecto_Final_Rappid.ipynb" para que sea explorado en Google Colab, para ejecutar:
+
+¿Cómo ejecutar el notebook?
+1. Da click en el logo de Open in Colab <a href="https://colab.research.google.com/github/samyfs-DA/telecom-analysis/blob/main/Proyecto_Final_Rappid.ipynb">
+<img width="151" height="29" alt="image" src="https://github.com/user-attachments/assets/929c4364-5fa9-46d3-82ac-37ccb6d6ba5b" /> </a>
+
+Los datasets ya están en este repositorio y solo debes ejecutar las celdas en orden desde la primera hasta la última (Runtime > Run all).
+
+<img width="646" height="112" alt="image" src="https://github.com/user-attachments/assets/d26ec9ec-7665-4574-ba04-9e0f9c2ba0c9" />
+
+Automaticamente correra todos comandos hasta el último.
 
 ## **🔹 Paso 6: Comunicar los resultados (Dashboard en BI)**
 
@@ -197,6 +212,11 @@ Se usarán los CSVs limpios del Paso 1:
 - Gráfico de barras por producto con medida `cantidad vendida`
 - Drill-through: seleccionar un producto y ver todos los pedidos relacionados
 - Filtros por fecha, categoría de producto, etc
+
+
+Se adjuntan archivos en caso de que se desee replicar el escenario en su equipo de cómputo con Power BI:
+ - XXX.pbix
+ - XXXX.xls
 
 
 # **📊 Reporte de Rendimiento Financiero y Comercial (Ene - Jun 2025)**
