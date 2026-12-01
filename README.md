@@ -45,9 +45,9 @@ Se trabajan con múltiples datasets del negocio:
 
 - Importa las librerías necesarias
 - Carga los archivos:
-  - `rappiplus_orders_raw.csv`
-  - `rappiplus_catalog.csv`
-  - `rappiplus_marketing_spend.csv`
+  - `raw/rappiplus_orders_raw.csv`
+  - `raw/rappiplus_catalog.csv`
+  - `raw/rappiplus_marketing_spend.csv`
 - Guarda los DataFrames en:
   - `orders`, `catalog`, `marketing`
 - Explora cada dataset.
@@ -140,7 +140,7 @@ Se realiza la conversión usando: `CAST(fecha_registro AS DATE)
 🎯 **Objetivo:** Evaluar si la modificación en la UI del checkout impacta la **tasa de conversión de compra**.
 
 
-1. **Analizar el dataset** `experiment_checkout_ui.csv` para identificar la métrica principal **conversion**.
+1. **Analizar el dataset** `/experiment/experiment_checkout_ui.csv` para identificar la métrica principal **conversion**.
    - La métrica **conversion** es 1 si el usuario completó la compra, 0 si no.    
 2. **Plantear la hipótesis estadística**     
 3. **Aplicar el test estadístico adecuado** 
@@ -160,7 +160,12 @@ Los datasets ya están en este repositorio y solo debes ejecutar las celdas en o
 
 <img width="646" height="112" alt="image" src="https://github.com/user-attachments/assets/d26ec9ec-7665-4574-ba04-9e0f9c2ba0c9" />
 
-Automaticamente correra todos comandos hasta el último.
+Automáticamente correrá todos los comandos hasta el último.
+
+Los archivos crudos se encuentran en la siguiente ubicación:
+- /raw/rappidplus_catalgo.csv
+- /raw/rappidplus_marketing_spend.csv
+- /raw/rappidplus_orders_raw.csv
 
 ## **🔹 Paso 6: Comunicar los resultados (Dashboard en BI)**
 
@@ -215,8 +220,10 @@ Se usarán los CSVs limpios del Paso 1:
 
 
 Se adjuntan archivos en caso de que se desee replicar el escenario en su equipo de cómputo con Power BI:
- - XXX.pbix
- - XXXX.xls
+ - Proyecto_RappidPlus.pbix
+ - /clean/catalog_clean.csv
+ - /clean/marketong_clean.csv
+ - /clean/orders_clean.csv
 
 
 # **📊 Reporte de Rendimiento Financiero y Comercial (Ene - Jun 2025)**
