@@ -329,33 +329,48 @@ Los archivos crudos se encuentran en la siguiente ubicación:
 ## **🔹 Paso 6: Comunicar los resultados (Dashboard en BI)**
 
 🎯 **Objetivo**:  
+
 Crear un dashboard que muestre de manera clara y visual los resultados del análisis de ventas, costos, marketing y conversión. 
 
 Se usarán los CSVs limpios del Paso 1:
-
 - `orders_clean.csv`  
 - `catalog_clean.csv`  
 - `marketing_clean.csv`
 
 
-
-1️⃣ Preparación de los datos
-1. Cargar los CSVs en Power BI o Tableau.
+## **1️⃣ Preparación de los datos**
+1. Cargar los CSVs en Power BI.
 2. Revisar relaciones:
    - `orders.nombre_producto` → `catalog.nombre_producto`
-   - `orders.fecha_pedido` → tabla de fechas
+   - `orders.fecha_pedido` → tabla de fechas                          
+   - `orders.fecha_pedido` → `dim_fecha.date`
+3. Se crearon dos columnas calculadas, las cuales fueron las siguientes:
+```sql
+Costo Unitario = RELATED(catalog_clean[costo_unitario])
+
+Costo Total = orders_clean[cantidad]*orders_clean[Costo Unitario]
+```
+4. Se creó la tabla de fechas para poder calcular comparaciones con períodos anteriores (`Previous Month`).
 ```sql
 Dim_Fecha = 
 ADDCOLUMNS(
-    CALENDAR( MIN(hecho_ventas_propiedades[fecha_venta]), MAX(hecho_ventas_propiedades[fecha_venta]) ),
+    CALENDAR( MIN(orders_clean[fecha_hora_pedido]), MAX(orders_clean[fecha_hora_pedido]) ),
     "Año", YEAR([Date]),
     "Mes", FORMAT([Date], "MMMM"),
     "Mes Numero", MONTH([Date]),
     "Año-Mes", FORMAT([Date], "YYYY-MM"))
-```                             
-   - `orders.fecha_pedido` → `dim_fecha.date`
-3. Crear columnas calculadas necesarias
-4. Crear tabla de fechas para poder calcular comparaciones YTD, YoY o períodos anteriores (`Previous Year`, `Previous Month`).
+
+Ventas Mes Anterior = CALCULATE([$Revenue Total], DATEADD(Dim_Fecha[Date], -1,MONTH))
+
+Ventas MTD = TOTALMTD([$Revenue Total], Dim_Fecha[Date])
+
+%MoM = DIVIDE([$Revenue Total] - [Ventas Mes Anterior], [Ventas Mes Anterior])
+```   
+Los diferentes archivos se unieron de la siguiente manera:
+
+<img width="991" height="411" alt="image" src="https://github.com/user-attachments/assets/d1867d63-4d49-455f-b748-fcdcb3396d35" />
+
+
 
 ### **✍🏻 Comentarios**
 
@@ -365,32 +380,51 @@ Durante el desarrollo del dashboard se tomaron las siguientes consideraciones:
 - Se eliminaron las columnas que no se iban a utilizar para trabajar en Power Bi.
 
 
-2️⃣ Dashboard 1: Overview Ejecutivo
+### **2️⃣ Dashboard 1: Overview Ejecutivo**
 **KPIs principales a mostrar:**
 - Revenue total
+```sql
+$Revenue Total = SUM(orders_clean[monto_total])
+```
 - Profit total
+```sql
+$Gross Profit = [$Revenue Total] - [$Costo Total]
+
+%Gross Profit Margin = DIVIDE([$Gross Profit] , [$Revenue Total], 0)
+
+$Net Profit = [$Revenue Total] - [$Costo Total] - marketing_clean[Gasto Marketing] 
+
+%Net Profit Margin = DIVIDE([$Net Profit], [$Revenue Total],0)
+```
 - Gasto total en marketing
+```sql
+Gasto Marketing = SUM(marketing_clean[gasto])
+```
 - Ticket promedio
-- Cantidad promedio de productos por orden
+```sql
+$Ticket Promedio = AVERAGE(orders_clean[monto_total])
+```
 
-**Visualizaciones sugeridas:**
-- Tarjetas KPI para revenue, profit y gasto marketing
-- Gráfico de líneas: evolución mensual de revenue o profit
-- Gráfico de líneas YTD
-- Gráfico de barras: revenue y profit por producto o categoría
+<img width="1253" height="703" alt="image" src="https://github.com/user-attachments/assets/3630b9de-21bd-4c40-95b0-505532f99a70" />
+
+<img width="1248" height="702" alt="09_01_finalproject_overview" src="https://github.com/user-attachments/assets/fdce93bb-ee4f-4028-a216-39a3d2eb01ac" />
 
 
+### **3️⃣ Dashboard 2: Detalle / Drill-through**
 
- 3️⃣ Dashboard 2: Detalle / Drill-through  
 **Objetivo:** Permitir explorar los datos desde el KPI general hasta cada orden o producto.
 
-**Visualizaciones sugeridas:**
-- Tabla detallada de órdenes con:
-  - producto, cantidad, revenue, cost, profit
-  - color condicional (profit negativo en rojo, positivo en verde)
-- Gráfico de barras por producto con medida `cantidad vendida`
+<img width="1252" height="699" alt="image" src="https://github.com/user-attachments/assets/229be937-dbbc-49e4-aed2-22a4cadbf272" />
+
+<img width="1248" height="702" alt="09_02_finalproject_details" src="https://github.com/user-attachments/assets/5c421738-e664-43c1-84ff-581bc5dc7242" />
+
+
 - Drill-through: seleccionar un producto y ver todos los pedidos relacionados
-- Filtros por fecha, categoría de producto, etc
+
+<img width="1246" height="706" alt="image" src="https://github.com/user-attachments/assets/09e9d14c-ec43-493d-aee4-1aa62f320d6a" />
+
+<img width="1248" height="702" alt="09_03_finalproject_drill" src="https://github.com/user-attachments/assets/bb0723c4-c33f-45ed-9681-3db714f8de4c" />
+
 
 
 Se adjuntan archivos en caso de que se desee replicar el escenario en su equipo de cómputo con Power BI:
