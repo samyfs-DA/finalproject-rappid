@@ -35,7 +35,7 @@ Se trabajan con múltiples datasets del negocio:
 | 6. | 	¿Cómo comunicamos? |	Dashboard |
 
 
-## **🔹 1: Cargar y validar la calidad de los datos**
+## **🔹 1. Cargar y validar la calidad de los datos**
 
 ### **Carga de datos y vista rápida**
 
