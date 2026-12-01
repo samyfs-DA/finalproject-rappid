@@ -26,7 +26,7 @@ Se trabajan con múltiples datasets del negocio:
 ## **🔄 Flujo general del proyecto**
 
 | Pasos |	Pregunta clave |	Resultado |
-| :--: | ---- | ----- | ------ |
+| :---: | -------------- | ---------- |
 | 1. |	¿Podemos confiar en los datos? |	Dataset limpio |
 | 2. |	¿El negocio es rentable? |	KPIS(Revenue, cost, profit) |
 | 3. |	¿Dónde se pierden usuarios? |	Funnel |
